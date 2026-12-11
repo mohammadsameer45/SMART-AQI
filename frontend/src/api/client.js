@@ -10,6 +10,9 @@ export const setTokenGetter = (fn) => { getClerkToken = fn }
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE || '/api',
   timeout: 20000,
+  headers: {
+    'ngrok-skip-browser-warning': 'true',
+  },
 })
 
 api.interceptors.request.use(async (cfg) => {
